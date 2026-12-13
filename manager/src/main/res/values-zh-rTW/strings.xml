@@ -48,7 +48,7 @@
     <string name="add_web_ui_shortcut_msg"><![CDATA[將此外掛的 WebUI 作為快捷方式新增到您的主螢幕中]]></string>
     <string name="android_properties"><![CDATA[安卓屬性]]></string>
     <string name="android_version"><![CDATA[Android 版本]]></string>
-    <string name="app_name">Axeron</string>
+    <string name="app_name">AxManager</string>
     <string name="app_op_unknown_desc"><![CDATA[由系統或這個 ROM 設定；這裡查不到它管什麼。]]></string>
     <string name="appearance"><![CDATA[主題設定]]></string>
     <string name="appop_mode_allow"><![CDATA[允許]]></string>

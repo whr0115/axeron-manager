@@ -508,7 +508,7 @@ fun WirelessDebuggingCard(activateViewModel: ActivateViewModel, runner: Activati
     val dialogDeveloper = rememberConfirmDialog()
     val uriHandler = LocalUriHandler.current
     val stepByStepUrl =
-        "https://github.com/whr0115/axeron-manager#readme"
+        "https://fahrez182.github.io/AxManager/guide/user-manual.html#start-with-wireless-debugging"
 
     LaunchedEffect(activateViewModel.devSettings) {
         if (activateViewModel.devSettings) {
