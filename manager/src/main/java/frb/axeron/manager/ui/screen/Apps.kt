@@ -101,7 +101,7 @@ fun AppsScreen(navigator: DestinationsNavigator, viewModelGlobal: ViewModelGloba
                         navigator.navigate(AddAppsScreenDestination)
                     }
                 ) {
-                    Icon(Icons.Filled.Add, contentDescription = "Add App")
+                    Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.apps_add))
                 }
             }
         },
@@ -109,12 +109,12 @@ fun AppsScreen(navigator: DestinationsNavigator, viewModelGlobal: ViewModelGloba
             SearchAppBar(
                 title = {
                     Text(
-                        text = "Application",
+                        text = stringResource(R.string.apps_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
                     )
                 },
-                searchLabel = "Search Apps",
+                searchLabel = stringResource(R.string.apps_search),
                 searchText = appsViewModel.search,
                 onSearchTextChange = { appsViewModel.search = it },
                 onClearClick = { appsViewModel.search = "" },
@@ -129,7 +129,12 @@ fun AppsScreen(navigator: DestinationsNavigator, viewModelGlobal: ViewModelGloba
                     .padding(paddingValues),
                 contentAlignment = Alignment.Center
             ) {
-                Text(stringResource(R.string.axeron_ui_no_apps))
+                Text(
+                    stringResource(
+                        if (appsViewModel.serviceUnavailable) R.string.apps_service_unavailable
+                        else R.string.axeron_ui_no_apps
+                    )
+                )
             }
         } else {
             LazyColumn(

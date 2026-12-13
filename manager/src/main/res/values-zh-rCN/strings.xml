@@ -885,4 +885,10 @@ Axeron 本身仍会显示在启动器中，也能被可查看所有已安装应�
     <string name="diag_status_ok"><![CDATA[正常]]></string>
     <string name="diag_title"><![CDATA[一键诊断]]></string>
     <string name="diag_unknown"><![CDATA[未知]]></string>
+    <!-- App list: bound service state and localized labels -->
+    <string name="apps_add"><![CDATA[添加应用]]></string>
+    <string name="apps_search"><![CDATA[搜索应用]]></string>
+    <string name="apps_select_title"><![CDATA[选择应用]]></string>
+    <string name="apps_service_unavailable"><![CDATA[服务还没连上，先去激活 Axeron 吧]]></string>
+    <string name="apps_title"><![CDATA[应用]]></string>
 </resources>

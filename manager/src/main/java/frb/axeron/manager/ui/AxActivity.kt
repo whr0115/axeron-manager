@@ -84,6 +84,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import com.ramcosta.composedestinations.navigation.dependency
 import com.ramcosta.composedestinations.utils.isRouteOnBackStackAsState
 import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
+import frb.axeron.api.Axeron
 import frb.axeron.api.AxeronInfo
 import frb.axeron.manager.R
 import frb.axeron.manager.ui.component.FloatingBarFabHost
@@ -230,6 +231,16 @@ class AxActivity : ComponentActivity() {
         val serverProcess = axeronInfo.serverInfo.uid to axeronInfo.serverInfo.pid
         LaunchedEffect(serverProcess) {
             if (axeronInfo.isRunning()) {
+                // AxeronInfo comes from the provider: the server process can be up while the
+                // binder has not reached this process yet. Wait instead of letting the loads
+                // call requireService() too early. A later serverProcess change retries.
+                var waited = 0
+                while (!Axeron.pingBinder() && waited < 3000) {
+                    delay(250)
+                    waited += 250
+                }
+                if (!Axeron.pingBinder()) return@LaunchedEffect
+
                 // pluginViewModel is prioritized because of BottomBar badge
                 pluginViewModel.fetchModuleList()
 

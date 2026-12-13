@@ -840,4 +840,10 @@
     <string name="diag_status_ok"><![CDATA[OK]]></string>
     <string name="diag_title"><![CDATA[Diagnostik]]></string>
     <string name="diag_unknown"><![CDATA[Tidak diketahui]]></string>
+    <!-- App list: bound service state and localized labels -->
+    <string name="apps_add"><![CDATA[Tambah Aplikasi]]></string>
+    <string name="apps_search"><![CDATA[Cari Aplikasi]]></string>
+    <string name="apps_select_title"><![CDATA[Pilih Aplikasi]]></string>
+    <string name="apps_service_unavailable"><![CDATA[Server belum terhubung. Aktifkan Axeron dulu.]]></string>
+    <string name="apps_title"><![CDATA[Aplikasi]]></string>
 </resources>

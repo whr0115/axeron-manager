@@ -891,4 +891,10 @@ There are some other considerations, please confirm that you have read the help 
     <string name="diag_status_ok"><![CDATA[OK]]></string>
     <string name="diag_title"><![CDATA[Diagnostics]]></string>
     <string name="diag_unknown"><![CDATA[Unknown]]></string>
+    <!-- App list: bound service state and localized labels -->
+    <string name="apps_add"><![CDATA[Add App]]></string>
+    <string name="apps_search"><![CDATA[Search Apps]]></string>
+    <string name="apps_select_title"><![CDATA[Select App]]></string>
+    <string name="apps_service_unavailable"><![CDATA[Server not connected yet. Activate Axeron first.]]></string>
+    <string name="apps_title"><![CDATA[Application]]></string>
 </resources>

@@ -108,13 +108,32 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
     var installedApps: List<AppInfo> by mutableStateOf(emptyList())
         private set
 
+    /** True when the binder was gone when the list was loaded; the UI explains the empty state. */
+    var serviceUnavailable: Boolean by mutableStateOf(false)
+        private set
+
     fun loadInstalledApps() {
         viewModelScope.launch(Dispatchers.IO) {
             val pm = getApplication<Application>().packageManager
 
             // Ambil packageName yang sudah tersimpan
             addedPackageNames = getSavedPackageNames()
-            val packages = Axeron.getPackages(0)
+            // AxeronInfo can report the server process as running before its binder reaches
+            // this process (or just after it died). getPackages() only catches RemoteException,
+            // so an unchecked IllegalStateException would otherwise cancel this coroutine.
+            if (!Axeron.pingBinder()) {
+                serviceUnavailable = true
+                installedApps = emptyList()
+                addedApps = emptyList()
+                return@launch
+            }
+            val packages = runCatching { Axeron.getPackages(0) }.getOrElse {
+                serviceUnavailable = true
+                installedApps = emptyList()
+                addedApps = emptyList()
+                return@launch
+            }
+            serviceUnavailable = false
 
             val apps = packages.map { packageInfo ->
                 async {

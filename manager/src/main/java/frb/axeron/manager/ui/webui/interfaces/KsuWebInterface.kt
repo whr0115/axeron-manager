@@ -250,7 +250,7 @@ class KsuWebInterface(
 
     @JavascriptInterface
     fun moduleInfo(): String {
-        val pluginInfos = Axeron.getPlugins()
+        val pluginInfos = runCatching { Axeron.getPlugins() }.getOrDefault(emptyList())
         var currentModuleInfo: Map<String, Any?> = emptyMap()
         val moduleId = modDir.getName()
         for (i in 0 until pluginInfos.size) {
@@ -325,7 +325,8 @@ class KsuWebInterface(
 
     private fun packages(): List<PackageInfo> {
         packageCache?.let { return it }
-        return Axeron.getPackages(0).also { if (it.isNotEmpty()) packageCache = it }
+        return runCatching { Axeron.getPackages(0) }.getOrDefault(emptyList())
+            .also { if (it.isNotEmpty()) packageCache = it }
     }
 
     private val labelCache = ConcurrentHashMap<String, String>()
