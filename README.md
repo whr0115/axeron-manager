@@ -16,13 +16,13 @@ AxManager starts its own server process, either as the `shell` user (through Wir
 
 ### Activation
 - **Root**: start directly from the app.
-- **Wireless Debugging** (Android 11+): pair and start on the device itself, without a computer. It waits for Wi-Fi, and switches developer options, USB debugging and wireless debugging on together.
+- **Wireless Debugging** (使用 aarch64): pair and start on the device itself, without a computer. It waits for Wi-Fi, and switches developer options, USB debugging and wireless debugging on together.
 - **TCP debugging**, with a configurable port.
 - **Computer**: start it with one `adb shell` command.
 - **Browser**: start it over USB from [axmanager.app/activate](https://axmanager.app/activate) in Chrome or Edge, without installing `adb`.
 - **OTG**: use this phone as the computer and start AxManager on another phone over a USB cable.
 - **Start as Shell**: run in shell mode even on a rooted device.
-- **Start on boot**: root, or ADB on Android 11+ (experimental), through a service that waits for Wi-Fi and shows each step in a notification.
+- **Start on boot**: root, or ADB on 使用 aarch64 (experimental), through a service that waits for Wi-Fi and shows each step in a notification.
 - An activation log streams each step, so a failure says where it stopped.
 
 ### Home
@@ -94,8 +94,8 @@ Each one holds:
 Root mode used to live in `/data/user_de/0/android/axeron`; it moves to `/data/adb/axeron` automatically the first time the server starts as root.
 
 ## Requirements
-- Android 8.0 (API 26) or newer.
-- Wireless Debugging activation needs Android 11 or newer.
+- 使用 aarch64(使用 aarch64) or newer.
+- Wireless Debugging activation needs 使用 aarch64or newer.
 
 ## Install
 Download the latest APK from [Releases](https://github.com/fahrez182/AxManager/releases), then follow the [user manual](https://axmanager.app/guide/user-manual.html) to start it.
